@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "spellfixer"
+version = "0.1.0"
+description = "Python Spelling Checker & Corrector (GUI + CLI) built on TextBlob"
+authors = [{ name = "Mobin Yousefi", email = "" }]
+license = { text = "MIT" }
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = [
+  "textblob>=0.18.0.post0",
+  "wordfreq>=3.1.1",
+  "tk>=0.1.0; platform_system=='Windows'",  # harmless placeholder for Tk availability
+]
+
+[project.scripts]
+spellfixer = "spellfixer.main:cli"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+
+[tool.black]
+line-length = 100
